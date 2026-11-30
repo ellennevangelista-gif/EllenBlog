@@ -39,7 +39,8 @@ class User(AbstractUser):
     birth_date = models.DateField('Data de nascimento', null=True, blank=True)
 
     # Thumbnail
-    image = models.ImageField('Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
+    image = models.ImageField(
+        'Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
 
     # Dados adicionais
     metadata = models.TextField('Informações', null=True, blank=True)
@@ -48,7 +49,8 @@ class User(AbstractUser):
     is_deleted = models.BooleanField('Excluído', default=False)
 
     objects = UserManager()             # Por padrão, só 'User' não apagado
-    all_objects = models.Manager()      # Permite acesso irrestrito, incluindo 'User' apagado
+    # Permite acesso irrestrito, incluindo 'User' apagado
+    all_objects = models.Manager()
 
     # Se não tem imagem de perfil, usa a imagem padrão
     # Use `user.image_url` para esse recurso
@@ -115,7 +117,8 @@ class Post(models.Model):
     is_deleted = models.BooleanField('Excluído', default=False)
 
     objects = PostManager()         # Por padrão, só posts não apagados
-    all_objects = models.Manager()  # Permite acesso irrestrito, incluindo posts apagados
+    # Permite acesso irrestrito, incluindo posts apagados
+    all_objects = models.Manager()
 
     class Meta:
         verbose_name = 'Post'
@@ -123,3 +126,54 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ContactManager(models.Manager):
+
+    # Oculta somente contatos com `is_deleted=True`
+
+    def get_queryset(self):
+
+        return super().get_queryset().filter(is_deleted=False)
+
+
+class Contact(models.Model):
+
+    STATUS_CHOICES = [
+
+        ('recebido', 'Recebido'),
+
+        ('lido', 'Lido'),
+
+        ('respondido', 'Respondido'),
+
+        ('apagado', 'Apagado'),
+    ]
+
+    created_at = models.DateTimeField('Data de envio', auto_now_add=True)
+
+    name = models.CharField('Nome', max_length=100)
+
+    email = models.EmailField('E-mail')
+
+    subject = models.CharField('Assunto', max_length=150)
+
+    message = models.TextField('Mensagem')
+
+    status = models.CharField('Status', max_length=10,
+                              choices=STATUS_CHOICES, default='recebido')
+
+    is_deleted = models.BooleanField('Apagado?', default=False)
+
+    objects = ContactManager()        # padrão (Admin, views, etc.)
+
+    all_objects = models.Manager()    # traz tudo, inclusive apagados
+
+    class Meta:
+
+        verbose_name = 'Contato'
+        verbose_name_plural = 'Contatos'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.subject} ({self.name})'

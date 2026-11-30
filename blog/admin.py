@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
-from .models import User, Post
+from .models import User, Post, Contact
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -57,3 +57,20 @@ class PostAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         # return Post.all_objects.all() # apagados aparecem para o admin
         return Post.objects.all()       # apagados não aparecem para o admin
+
+
+@admin.register(Contact)
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'name', 'email',
+                    'status', 'created_at', 'is_deleted')
+    list_filter = ('status', 'is_deleted', 'created_at')
+    search_fields = ('name', 'email', 'subject', 'message')
+    readonly_fields = ('created_at',)
+    list_editable = ('status',)
+    date_hierarchy = 'created_at'
+
+    def get_queryset(self, request):
+
+        # return Contact.all_objects.all()    # Apagados aparecem no Admin
+
+        return Contact.objects.all()          # Apagados NÃO aparecem no Admin

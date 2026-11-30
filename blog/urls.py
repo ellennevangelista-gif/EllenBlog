@@ -15,4 +15,5 @@ urlpatterns = [
         views.PasswordChangeView.as_view(),
         name='password_change'
     ),
+    path('register/', views.register, name='register'),
 ]
