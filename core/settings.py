@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'django.contrib.sites',
 ]
 
 MIDDLEWARE = [
@@ -126,3 +127,5 @@ AUTH_USER_MODEL = 'blog.User'
 
 # Página de destino para usuário não logado
 LOGIN_URL = 'home'
+
+SITE_ID = 1
