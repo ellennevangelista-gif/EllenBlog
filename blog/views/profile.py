@@ -4,6 +4,9 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from blog.forms import ProfileForm
+from django.contrib.auth.views import PasswordChangeView as BasePasswordChangeView
+from django.contrib.messages.views import SuccessMessageMixin
+from django.urls import reverse_lazy
 
 
 @login_required
@@ -27,7 +30,7 @@ def edit_profile(request):
     # Recebe os dados do usuário logado
     user = request.user
 
-    # Recebe os dados do model do formulário
+    # Recebe os dados do model para preencher o formulário
     form = ProfileForm(
         request.POST or None,
         request.FILES or None,
@@ -43,9 +46,15 @@ def edit_profile(request):
             messages.success(request, 'Perfil atualizado com sucesso!')
             return redirect('profile')
 
-    # Mostra o formulário ainda não enviado e preenchido
+    # Mostra o formulário ainda não enviado, já preenchido
     return render(
         request,
         'edit_profile.html',
         {'form': form}
     )
+
+# view "especial" para mostrar mensagens de feedback na troca da senha
+class PasswordChangeView(SuccessMessageMixin, BasePasswordChangeView):
+    template_name = 'password/change.html'
+    success_url = reverse_lazy('profile')
+    success_message = 'Sua senha foi alterada com sucesso!'
