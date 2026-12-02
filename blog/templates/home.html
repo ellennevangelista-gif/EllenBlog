@@ -4,12 +4,14 @@
 {% load static %}
 
 {% block page_header %}
-<section class="text-center py-4">
+    <header class="container rounded text-dark mx-auto p-0">
+        <div class="p-3">
     <h1 class="titulo-universo d-flex align-items-center justify-content-center gap-3">
         <img src="{% static 'img/Planeta.png' %}" alt="Planeta" width="85" height="85">
         <span>Ellen Universo</span>
     </h1>
-</section>
+        </div>
+    </header>
 {% endblock %}
 
 {% block content %}

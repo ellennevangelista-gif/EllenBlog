@@ -52,7 +52,7 @@
                     {% else %}
 
                     <a href="#" class="d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#loginModal">
-                        <img src="{% static 'img/anonimous.jpg' %}" alt="Faça login" class="rounded-circle d-block me-2">
+                        <img src="{% static 'img/ano.jpg' %}" alt="Faça login" class="rounded-circle d-block me-2">
                         <span>Login</span>
                     </a>
 
@@ -68,9 +68,7 @@
             </div>
         </div>
     </nav>
-    <header class="container rounded text-light mx-auto p-0">
-        {% block page_header %}{% endblock %}
-    </header>
+    {% block page_header %}  <div class="mt-5">&nbsp;</div> {% endblock %} 
 
     <main id="content" class="container d-flex flex-column flex-md-row p-0 flex-grow-1 gap-3">
         <div class="main-article-section bg-light p-3 flex-fill flex-grow-1">

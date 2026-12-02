@@ -45,4 +45,6 @@ def post_detail(request, id):
         'post': post,
         'comments': comments,
         'form': form,
-    })
+        'page_title': post.title      
+      }
+    )

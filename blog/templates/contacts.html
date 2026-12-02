@@ -1,22 +1,14 @@
 {# blog\templates\contacts.html #}
 
-
-
 {% extends '_base.html' %}
-
-
 
 {# Esse trecho será substituído no template base! #}
 
 {% block content %}
 
 <section>
-    {% block page_header %}
-<div class="p-3 text-center">
-    <h1 class="titulo-universo">
-    </h1>
-</div>
-{% endblock %}
+    {% block page_header %} <div class="mt-5">&nbsp;</div> {% endblock %}
+
     <h2>Faça Contato</h2>
 
     <div class="container-form">
@@ -37,7 +29,7 @@
 
                 {% for error in form.name.errors %}
 
-            <div class="text-danger">{{ error }}</div>{% endfor %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
             </div>
 
@@ -49,7 +41,7 @@
 
                 {% for error in form.email.errors %}
 
-            <div class="text-danger">{{ error }}</div>{% endfor %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
             </div>
 
@@ -61,7 +53,7 @@
 
                 {% for error in form.subject.errors %}
 
-            <div class="text-danger">{{ error }}</div>{% endfor %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
             </div>
 
@@ -73,7 +65,7 @@
 
                 {% for error in form.message.errors %}
 
-            <div class="text-danger">{{ error }}</div>{% endfor %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
             </div>
 

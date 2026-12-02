@@ -6,12 +6,15 @@
 <article>
 
     {% if post.thumbnail %}
-    <div><img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded"></div>
+    <div class="text-center">
+        <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded">
+        <small class="d-block">{{ post.summary }}</small>
+    </div>
     {% endif %}
 
-    <h2 class="my-4">{{ post.title }}</h2>
+    {# <h2 class="my-4">{{ post.title }}</h2> #}
 
-    <div class="alert alert-secondary p-2 text-end">
+    <div class="alert alert-secondary mt-3 p-2 text-end">
         <small><em>
                 Por {{ post.user.name|default:post.user.username }}
                 em {{ post.created_at|date:"d/m/Y \à\s H:i" }}.

@@ -1,7 +1,6 @@
 # blog\views\register.py
 
 
-
 from django.shortcuts import render, redirect
 
 from django.contrib import messages
@@ -9,20 +8,13 @@ from django.contrib import messages
 from blog.forms import RegisterForm
 
 
-
-
-
 def register(request):
-
-
 
     # Impede o cadastro de usuários já autenticados
 
     if request.user.is_authenticated:
 
         return redirect('home')
-
-
 
     form = RegisterForm(
 
@@ -32,21 +24,16 @@ def register(request):
 
     )
 
-
-
     if request.method == 'POST':
-
-
 
         if form.is_valid():
 
             form.save()
 
-            messages.success(request, 'Cadastro realizado com sucesso! Faça seu login.')
+            messages.success(
+                request, 'Cadastro realizado com sucesso! Faça seu login.')
 
             return redirect('login')
-
-
 
     return render(
 
@@ -54,6 +41,8 @@ def register(request):
 
         'register.html',
 
-        {'form': form}
+        {'form': form,
+            'page_title': "Criar conta"
+         }
 
     )
