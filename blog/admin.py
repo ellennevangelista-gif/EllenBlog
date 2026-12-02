@@ -2,7 +2,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
-
 from .models import User, Post, Contact
 
 
@@ -15,7 +14,6 @@ class CustomUserCreationForm(UserCreationForm):
 class CustomUserChangeForm(UserChangeForm):
     class Meta(UserChangeForm.Meta):
         model = User
-
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
@@ -57,7 +55,6 @@ class PostAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         # return Post.all_objects.all() # apagados aparecem para o admin
         return Post.objects.all()       # apagados não aparecem para o admin
-
 
 @admin.register(Contact)
 class ContactAdmin(admin.ModelAdmin):

@@ -151,26 +151,17 @@ class Contact(models.Model):
     ]
 
     created_at = models.DateTimeField('Data de envio', auto_now_add=True)
-
     name = models.CharField('Nome', max_length=100)
-
     email = models.EmailField('E-mail')
-
     subject = models.CharField('Assunto', max_length=150)
-
     message = models.TextField('Mensagem')
-
     status = models.CharField('Status', max_length=10,
                               choices=STATUS_CHOICES, default='recebido')
-
     is_deleted = models.BooleanField('Apagado?', default=False)
-
     objects = ContactManager()        # padrão (Admin, views, etc.)
-
     all_objects = models.Manager()    # traz tudo, inclusive apagados
 
     class Meta:
-
         verbose_name = 'Contato'
         verbose_name_plural = 'Contatos'
         ordering = ['-created_at']

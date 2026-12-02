@@ -1,12 +1,20 @@
 {# blog\templates\home.html #}
 
 {% extends '_base.html' %}
+{% load static %}
+
+{% block page_header %}
+<section class="text-center py-4">
+    <h1 class="titulo-universo d-flex align-items-center justify-content-center gap-3">
+        <img src="{% static 'img/Planeta.png' %}" alt="Planeta" width="85" height="85">
+        <span>Ellen Universo</span>
+    </h1>
+</section>
+{% endblock %}
 
 {% block content %}
 <section>
-
     <h2 class="mb-4">Postagens</h2>
-
     <div class="alert alert-secondary p-2 text-end">
         <small><em>{{ total_posts }} postagens no total</em></small>
     </div>
@@ -42,5 +50,7 @@
 
 </section>
 {% endblock %}
+ 
+
 
 {% block aside %}{% endblock %}

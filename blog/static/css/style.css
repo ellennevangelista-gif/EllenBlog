@@ -19,6 +19,14 @@ body>footer { margin-top: .7rem; }
 .profile-auto-width { width: 100%; margin: auto; }
 .container-form { margin: auto; }
 .profile-edit-image img { max-width: 200px; max-height: 200px; object-fit: cover; }
+
+.titulo-universo span {
+    font-family: 'Ballet', cursive;
+    font-size: 4rem;
+    font-weight: 400;
+    color: #fdfdfd;
+}
+
 @media screen and (min-width: 576px) {
     /* sm */
     .auto-width { width: 90%; }

@@ -2,6 +2,12 @@
 
 from pathlib import Path
 
+import os
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -116,12 +122,55 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+if DEBUG and os.getenv('USE_REAL_EMAIL') != '1':
 
+    MAILERS = {
+
+        'default': {
+
+            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+
+        },
+
+    }
+
+else:
+
+    MAILERS = {
+
+        'default': {
+
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+
+            'OPTIONS': {
+
+                'host': 'smtp.gmail.com',
+
+                'port': 587,
+
+                'use_tls': True,
+
+                'username': os.getenv('EMAIL_HOST_USER'),
+
+                'password': os.getenv('EMAIL_HOST_PASSWORD'),
+
+                'timeout': 10,  # evita travar a página se o servidor não responder
+
+            },
+
+        },
+
+    }
+
+
+# Remetente padrão (vale também para a recuperação de senha)
+
+DEFAULT_FROM_EMAIL = f"Blog <{os.getenv('EMAIL_HOST_USER')}>"
+
+
+# Destinatário das mensagens do formulário de contato (configuração do próprio projeto)
+
+CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', os.getenv('EMAIL_HOST_USER'))
 # Usa o model personalizado para o usuário
 AUTH_USER_MODEL = 'blog.User'
 
