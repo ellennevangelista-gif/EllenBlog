@@ -4,19 +4,21 @@
 {% load static %}
 
 {% block page_header %}
-    <header class="container rounded text-dark mx-auto p-0">
-        <div class="p-3">
+<header class="container rounded text-dark mx-auto p-3">
     <h1 class="titulo-universo d-flex align-items-center justify-content-center gap-3">
         <img src="{% static 'img/Planeta.png' %}" alt="Planeta" width="85" height="85">
         <span>Ellen Universo</span>
     </h1>
-        </div>
-    </header>
+    </div>
+</header>
 {% endblock %}
 
 {% block content %}
+
 <section>
-    <h2 class="mb-4">Postagens</h2>
+
+    {# <h2 class="mb-4">Postagens</h2> #}
+
     <div class="alert alert-secondary p-2 text-end">
         <small><em>{{ total_posts }} postagens no total</em></small>
     </div>
@@ -26,7 +28,7 @@
         {# Loop para iterar cada postagem #}
         {% for post in posts %}
 
-        <div class="pb-3 col-12 col-sm-6 col-lg-3">
+        <div class="pb-3 col-12 col-sm-6 col-md-4 col-lg-3">
 
             <div class="card h-100">
                 <img class="card-img-top w-100" src="{{ post.thumbnail }}" alt="{{ post.title }}">
@@ -52,7 +54,7 @@
 
 </section>
 {% endblock %}
- 
+
 
 
 {% block aside %}{% endblock %}
