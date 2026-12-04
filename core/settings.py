@@ -1,10 +1,8 @@
 # core\settings.py
 
 from pathlib import Path
-
 import os
 from dotenv import load_dotenv
-
 
 load_dotenv()
 
@@ -16,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-xklr7@edcpm#^2n813i0!*)*47)4(%=&7e#2_do32lof(iol0c'
+SECRET_KEY = os.getenv('SECRET_KEY', '')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -178,3 +176,10 @@ AUTH_USER_MODEL = 'blog.User'
 LOGIN_URL = 'home'
 
 SITE_ID = 1
+
+# Proprietário, listado na mensagem de copyright no rodapé
+OWNERNAME = 'Ellen Evangelista'
+
+
+# Intervalo mínimo entre duas contagens de visualização do mesmo post em minutos
+VIEW_INTERVAL = 30
