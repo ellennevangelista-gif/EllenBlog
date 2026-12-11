@@ -1,2 +1,2 @@
-# bloguniverso
+# universo
 
