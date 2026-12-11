@@ -1,24 +1,18 @@
 # core\settings.py
-
+ 
 from pathlib import Path
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+import os
+from dotenv import load_dotenv
+ 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-xklr7@edcpm#^2n813i0!*)*47)4(%=&7e#2_do32lof(iol0c'
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
-
-
-# Application definition
+ 
+load_dotenv(BASE_DIR / '.env')
+ 
+SECRET_KEY = os.getenv('SECRET_KEY', '')
+ 
+DEBUG = os.getenv('DEBUG', '0') == '1'
+ 
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 INSTALLED_APPS = [
     'django.contrib.staticfiles',
@@ -107,7 +101,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -123,3 +117,9 @@ AUTH_USER_MODEL = 'blog.User'
 
 # Página de destino para usuário não logado
 LOGIN_URL = 'home'
+
+if not DEBUG:
+
+    CSRF_COOKIE_SECURE = True
+
+    SESSION_COOKIE_SECURE = True
