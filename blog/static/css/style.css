@@ -1,4 +1,18 @@
-body { background-color: rgb(23, 91, 94); }
+
+/*Cor da palheta para o fundo*/
+body {
+    background-color: #1E0685;
+    position: relative;
+    isolation: isolate;
+}
+
+/*Base do cenário elfico*/
+#cenario-elfico {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
 a { color: steelblue; text-decoration: none; }
 a:hover { color: orangered; }
 body>header { background-color: orange; margin-top: 4.5rem; }
@@ -49,3 +63,6 @@ body>footer { margin-top: .7rem; }
     /* xxg */
     .container-form { width: 50%; }
 }
+
+
+
