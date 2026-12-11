@@ -1,0 +1,54 @@
+{% extends '_base.html' %}
+{% load blog_tags %}
+{% block content %}
+<section>
+    {# <h2 class="mb-4">Alterar Senha</h2> #}
+    <p>Preencha os campos abaixo para alterar sua senha de acesso ao {{ site_name }}. Observe as restrições para criar a nova senha.</p>
+    <div class="container-form">
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Alterar senha</button>
+                <a href="{% url 'profile' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block aside %}
+<aside>
+
+    <h5>Mais de {{ user.username }}</h5>
+    {% random_posts_by_author author=user as more %}
+    <div class="list-group mt-3">
+        {% for p in more %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% endfor %}
+    </div>
+
+</aside>
+{% endblock %}

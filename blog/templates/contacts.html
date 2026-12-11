@@ -1,39 +1,76 @@
 {# blog\templates\contacts.html #}
-
 {% extends '_base.html' %}
-
+{% load blog_tags %}
 {% block content %}
 <section>
-    <h2>Faça Contato</h2>
-    <p>Preencha os campos abaixo para entrar em contato com a equipe do Blog.</p>
-    <p class="fs-6 text-danger text-center"><em>Todos os campos obrigatórios.</em></p>
-    <form class="was-validated">
-        <p>
-            <label for="name" class="form-label">Nome:</label>
-            <input type="text" name="name" id="name" required minlength="2" class="form-control">
-        </p>
-        <p>
-            <label for="email" class="form-label">Email:</label>
-            <input type="email" name="email" id="email" required class="form-control">
-        </p>
-        <p>
-            <label for="subject" class="form-label">Assunto:</label>
-            <input type="text" name="subject" id="subject" required minlength="3" class="form-control">
-        </p>
-        <p>
-            <label for="message" class="form-label">Mensagem:</label>
-            <textarea name="message" id="message" rows="4" required minlength="4" class="form-control"></textarea>
-        </p>
-        <p>
-            <button class="btn btn-primary">Enviar</button>
-        </p>
-    </form>
+    {# <h2>Faça Contato</h2> #}
+    <div class="container-form">
+        <p>Preencha os campos abaixo para entrar em contato com a equipe do Blog.</p>
+        <p class="fs-6 text-danger text-center"><em>Todos os campos obrigatórios.</em></p>
+        <form method="post" class="was-validated">
+            {% csrf_token %}
+            <div class="my-3">
+                <label for="{{ form.name.id_for_label }}" class="form-label">Nome:</label>
+                {{ form.name }}
+                {% for error in form.name.errors %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="my-3">
+                <label for="{{ form.email.id_for_label }}" class="form-label">E-mail:</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="my-3">
+                <label for="{{ form.subject.id_for_label }}" class="form-label">Assunto:</label>
+                {{ form.subject }}
+                {% for error in form.subject.errors %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="my-3">
+                <label for="{{ form.message.id_for_label }}" class="form-label">Mensagem:</label>
+                {{ form.message }}
+                {% for error in form.message.errors %}
+                <div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="my-3">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+        </form>
+    </div>
 </section>
 {% endblock %}
 
+{# Esse trecho será substituído no template base! #}
 {% block aside %}
 <aside>
-    <h3>Mais Contatos</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet reprehenderit.</p>
+    <h5><i class="bi bi-plus-lg"></i> Contatos</h5>
+    <div class="list-group mt-3">
+        <a href="#facebook" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-facebook"></i> <span>Facebook</span>
+        </a>
+        <a href="#Instagram" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-instagram"></i> <span>Instagram</span>
+        </a>
+        <a href="#youtube" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-youtube"></i> <span>Youtube</span>
+        </a>
+        <a href="#github" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-github"></i> <span>GitHub.com</span>
+        </a>
+    </div>
+
+    &nbsp;
+    <h5><i class="bi bi-plus-lg"></i> Visitados</h5>
+    {% most_viewed_posts as viewed %}
+    <div class="list-group mt-3">
+        {% for p in viewed %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% endfor %}
+    </div>
 </aside>
 {% endblock %}

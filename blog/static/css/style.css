@@ -1,6 +1,4 @@
-/* blog\static\css\style.css */
-
-body { background-color: rgb(7, 128, 134); }
+body { background-color: rgb(23, 91, 94); }
 a { color: steelblue; text-decoration: none; }
 a:hover { color: orangered; }
 body>header { background-color: orange; margin-top: 4.5rem; }
@@ -19,9 +17,13 @@ body>footer { margin-top: .7rem; }
 .login-out a { color: rgb(177, 177, 177); }
 .login-out a:hover { color: var(--bs-white); }
 .profile-auto-width { width: 100%; margin: auto; }
+.container-form, .container-search { margin: auto; }
+.profile-edit-image img { max-width: 200px; max-height: 200px; object-fit: cover; }
+.search-img-aside { height: 40px; }
 @media screen and (min-width: 576px) {
     /* sm */
     .auto-width { width: 90%; }
+    .search-img-thumbnail { height: 60px; }
 }
 @media screen and (min-width: 768px) {
     /* md */
@@ -29,15 +31,21 @@ body>footer { margin-top: .7rem; }
     .main-article-section { border-radius: .4rem 0 0 .4rem; }
     .login-out { border: none; }
     .profile-auto-width { width: 100%; }
+    .search-img-thumbnail { height: auto; }
 }
 @media screen and (min-width: 992px) {
     /* lg */
     .profile-auto-width { width: 75%; }
+    .container-form { width: 75%; }
+    .search-img-thumbnail { height: 60px; }    
 }
 @media screen and (min-width: 1200px) {
     /* xg */
     .profile-auto-width { width: 50%; }
+    .container-form { width: 65%; }
+    .container-search { width: 75%; }
 }
 @media screen and (min-width: 1400px) {
     /* xxg */
+    .container-form { width: 50%; }
 }
